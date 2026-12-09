@@ -1,0 +1,1352 @@
+﻿[Anna Rose] (0:05 - 2:20)
+Welcome to Zero Knowledge. I'm your host, Anna Rose. In this podcast, we will be exploring the latest in zero knowledge research and the decentralised web, as well as new paradigms that promise to change the way we interact and transact online.
+
+
+This week, Nico, Kobi, and I catch up with Ariel Gabizon, researcher, cryptographer, and longtime friend of the show. We start with how Ariel's opinion of AI has changed over the last year, mainly due to his involvement in the Better.Codes auto research project, as well as the announcements of the AI-assisted finding of a proof to the Riemann hypothesis and the VP is not equal to VNP results. Ariel walks through the Proximity Prize's move to Better.Codes and how it inspired his work on list decoding past the Johnson bound. He also shares his scepticism of the quantum computing narrative and warns against throwing out all elliptic curve cryptography before a break is clearly shown. We discuss what role humans will have in understanding and explaining proofs from now on, as well as how he believes some types of snark proofs could still find usefulness even as AI gets better at breaking all sorts of cryptography. This episode was recorded on November 30th, just before Anthropic's Lattice research was released, before the NSA told organisations to move to post-quantum standards immediately, and before rumours started to surface about other breaks in elliptic curve cryptography.
+
+
+That said, they are currently just rumours, so I don't know that it would change opinions, but I thought I should mention it. Just as a PSA, at this time, cryptography news, announcements, and findings are coming out very quickly, and the rumours about what are still to come are both exciting and, at times, paranoia-inducing. In an environment like this, it doesn't hurt to keep a modicum of critical thinking and scepticism before making any sudden moves.
+
+
+Now with that in mind, here's our episode with Ariel Gabizon. Today, Nico, Kobi, and I are catching up with a long-standing friend of the show and frequent guest, Ariel Gabizon. Welcome back to the show, Ariel.
+
+
+Hey, good to be here. Hey, Nico. Hey, Kobi.
+
+
+[Nico Mohnblatt] (2:21 - 2:23)
+Hey, Anna. Happy to be in such good company.
+
+
+[Anna Rose] (2:24 - 3:04)
+Hello. This is a host-heavy episode, I just realised. But I think when we started talking about having you on the show, I mean, we have all worked together or known each other for quite a long time, and we thought it would be fun to have us all on the same episode.
+
+
+I think starting off, I mean, there is a lot to talk about right now in our space, generally with your work, with elliptic curve cryptography, with other kinds of cryptography. But let's start with a quick update on you. It's been about two years since you were last on the show.
+
+
+What have you been up to? What are you excited about? Yeah, tell us a bit about yourself.
+
+
+[Ariel Gabizon] (3:05 - 3:20)
+Lately, I've been AI-pilling myself, I would say. I think AI, and specifically math and AI, has been the thing I've been the most wrong about in my life.
+
+
+[Anna Rose] (3:21 - 3:25)
+Wow. Okay, what was your prediction back two years ago, let's say?
+
+
+[Ariel Gabizon] (3:25 - 4:41)
+I viewed it as a glorified Google search. And I think part of my mistake was because everybody was saying, you know, it just predicts the next word. So I had this mental model of librarian who doesn't speak Chinese in this huge library of everything ever said or written in Chinese.
+
+
+And when this librarian gets like a query, they go through all the books and see what's the most similar to an answer according to that. And I guess I confused sort of the training with the result. So the training is via this prediction, but sort of the, I guess the point is that to be good at this word, next word guessing game, you have to develop a certain understanding.
+
+
+One way I think about it is like as humans, like when we, I don't know, learn guitar, learn, read a math paper, we are sort of indirectly, I suppose, I don't really understand how the brain works, but we're indirectly sort of maybe updating these weights. And so here, when we just have a neural net that we have sort of direct access to, like to the, then, you know, maybe this, this learning process, you know, is more direct or more. Yeah.
+
+
+That's some thoughts on it.
+
+
+[Anna Rose] (4:41 - 5:09)
+I think also two years ago, LLMs were notoriously bad at math, like basic math, like they would add wrong and calculate things wrong. And this was before, I think, you know, kind of the subagents and the code, like now what you'll often ask when you ask for it to add something is kind of like it builds a little programme that will do it correctly. But I remember AI and math, it seemed much more like a language thing.
+
+
+It was great for like, you know, writing emails or poems or something.
+
+
+[Ariel Gabizon] (5:10 - 5:29)
+Yeah. For me, the, you know, the big turning point where I sort of like, okay, I need to reconsider my whole thoughts on this subject was the Better Codes auto research project. That's recent.
+
+
+It feels like, you know, so much has happened since.
+
+
+[Anna Rose] (5:29 - 5:31)
+What is it? Is that since like, is that August or something?
+
+
+[Ariel Gabizon] (5:32 - 6:45)
+My interaction. Yeah, August. Like my big, this pivotal interaction with it for me was August.
+
+
+And actually a nice anecdote is a few weeks before that, someone just sort of submitted an AI written paper to ePrint and there was some about the proximity gaps and there was a mistake in it. And I was like, how is this person, how is he even thinking it could be possible? You can just prompt an AI agent to solve this question.
+
+
+I mean, anyways, so I was seeing this auto research project and you go in, you don't see any math. You just see this leaderboard with number of security bits going up. And I was like, what's going on?
+
+
+There's no math here. This is probably all, you know, nonsense. This is all like.
+
+
+And then, so I asked ChatGPT, explain to me, like, what are the, like, what are the ideas that make the, this number of security bits go up? And then I see like, okay, this AI really understands the papers on proximity gaps. Oh my God, there's something new here.
+
+
+There's this new variable for the derivative. And okay, that's really interesting. And this was exactly this hidden derivatives idea from the Naskręcki submission that you had an episode about.
+
+
+[Anna Rose] (6:45 - 6:46)
+Yes, yes. With Bartosz.
+
+
+[Ariel Gabizon] (6:47 - 7:04)
+Yeah. Yeah. So anyway, because I was, I was familiar with the proximity gaps paper on this subject, I was like, it was clear that this is like a new mathematical idea here.
+
+
+What we now call the hidden sort of the hidden derivatives method.
+
+
+[Nico Mohnblatt] (7:05 - 7:15)
+One thing worth mentioning maybe is, yeah, AI on its own was very bad at math until we connected it with formal verification and suddenly we have ways of forcing the AI to do math correctly.
+
+
+[Kobi Gurkan] (7:16 - 7:32)
+Yeah, I think generally just the fact that, you know, we have better methods or harnesses or techniques to kind of get into this verification loop is what makes a big difference. Formal verification is like one great way to do it.
+
+
+[Ariel Gabizon] (7:32 - 8:12)
+For me, it connects a lot to this saying, you can't improve what you don't measure. And the flip side of that is when you have very concrete ways to measure progress, to measure is something good or not, then, then you can, you can make fast progress. Right.
+
+
+So, yeah, these auto research projects with like, you know, the very concrete goals, right. Because that's like sort of what was missing in the, in the attempts to make AI papers for the Proximity Prize before that, that the goal wasn't a hundred percent specified. So the, there were all these papers about, which were kind of trivial, but it was because the problem wasn't well defined.
+
+
+So yeah.
+
+
+[Nico Mohnblatt] (8:13 - 8:26)
+Do you find that AI papers are easy to read? You mentioned like, okay, you asked ChatGPT about the Better Code submission and you saw that explain this new idea. I find it really hard to read.
+
+
+I wonder what your thoughts are there.
+
+
+[Ariel Gabizon] (8:27 - 8:51)
+Yeah. So, I mean, for me, this relates to the, you know, the big question of what's going to be the role of humans in this new future that we still don't know what it's going to be like. So definitely it seems clear that the people discovering new math, that's over.
+
+
+And one, but one question is, will, will humans still be better than AI at explaining math to other humans?
+
+
+[Anna Rose] (8:52 - 9:03)
+And also maybe for now framing the question, like framing the problem rather that you're trying to solve, because I don't know that we have now AI proposing the next millennial prizes.
+
+
+[Ariel Gabizon] (9:04 - 9:24)
+Yeah, that's another. Maybe it's coming. Good.
+
+
+Yeah. That's another question. So, but right now I would say for now, yeah, really into what you said, Nico, definitely humans are better at explaining.
+
+
+A really nice example of this, there was about two weeks ago or three weeks ago, the results about the what's called the exponential time hypothesis being false.
+
+
+[Anna Rose] (9:25 - 9:28)
+This was the ETH paper, kind of?
+
+
+[Ariel Gabizon] (9:28 - 10:23)
+Yes. ETH is false. I'm sure Bitcoin maxis love that title.
+
+
+And a few days ago, two researchers, Rafael Paz and Noam Mazour, they published their sort of human written 19 page version of it. And it is just delightful. I was like, I spent sort of my whole Saturday, you know, I was sitting in this coffee shop, I was going to sit there for half an hour.
+
+
+I ended up sitting there for five hours and. And really working through it? Yeah.
+
+
+Reading. It's just such so beautifully written. You can really understand what's going on.
+
+
+So I think that is the that is the nice example of how humans and AI can interact in this new reality. And of course, the not nice examples are people who are just submitting AI slop to not get scooped by other people submitting AI slop.
+
+
+[Anna Rose] (10:23 - 10:46)
+I mean, what did you make with the Riemann hypothesis results when it came out? Was that shocking to you? You were like one of the first people I texted, actually, Ariel was like, you're I feel like you had mentioned it on the show, maybe like maybe you told me about it or something.
+
+
+So I just was like, is this a big deal? Is this real? And you sounded like, yeah, yeah.
+
+
+[Ariel Gabizon] (10:46 - 11:15)
+What I talked about is a lot of the elliptic curve math have like having to do with an an easier version of the Riemann hypothesis that people were were able to solve. For me, the the biggest shock or the most significant thing that I think came a day after was this result that hasn't gotten as much press. The result VP is not equal to VNP, which I don't know if you even that crossed your radar sort of.
+
+
+[Anna Rose] (11:15 - 11:34)
+I saw that. I'm still getting my head around P equals NP or like what what that would mean. So these variations, I see them.
+
+
+I've seen that they exist. I saw that that result came out, but it didn't like do you want to actually explain what that means? I don't think we've even talked about it here.
+
+
+[Ariel Gabizon] (11:35 - 12:45)
+Yeah, sure. So a big area in theoretical computer science is what's called arithmetic circuit complexity. And what that area is, is like so we have some polynomial, right?
+
+
+We know polynomials like X one to the to the five plus X two to the seven. And the goal of this field is to show that. So say we have a circuit with additions and multiplications.
+
+
+The goal of this field is to show, hey, there are polynomials that require a large number of gates. So the state of the art, if we look at just general circuits, I'm not imposing on any limitations on you. Here's what was the state of the art for a few decades.
+
+
+Look at the polynomial. Say you have N variables. Look at the polynomial X one to the N plus X two to the N plus plus plus X N to the N.
+
+
+Now, how many gates, how many, say, multiplication gates do you need to compute this polynomial? Maybe someone has a has an idea like what is an upper bound, for example.
+
+
+[Nico Mohnblatt] (12:45 - 12:55)
+I don't know. I'm tempted to say you need N multiplication gates for each of the like power N. And then another N times for each of the variables.
+
+
+So I'd say N squared.
+
+
+[Ariel Gabizon] (12:55 - 13:03)
+OK, and now let me just give you a that's not bad. The log N. Yeah, right.
+
+
+I think we said it. So now, right.
+
+
+[Kobi Gurkan] (13:03 - 13:05)
+So, yeah, like each of the powers is log N.
+
+
+[Ariel Gabizon] (13:05 - 14:42)
+Exactly. Yeah, exactly. Nice.
+
+
+Right. Exactly. If you do repeated squaring, you can get each X i to the N in log N multiplications.
+
+
+So in total, you can get N times log N. So this is what's called the Baur–Strassen bound. You can prove that N log N is optimal.
+
+
+So for a few decades, this has been the state of the art. Nobody knew to give an example of a polynomial that requires, for example, N squared gates. And all the work of, and really during my PhD, all the smartest people, the people I felt stupid, you know, compared to, they were working on getting better lower bounds, arithmetic lower bounds.
+
+
+And all the works were pretty much in what's called restricted models, where like, hey, let's assume that the circuit has some restricted structure, and then we can prove it. And now basically this, so there's been no, for general circuits, there's been no progress on this N log N for decades. And so this P versus VNP is giving an, VP not equal to VNP, is giving an example of a polynomial that requires, overloading the word polynomial, a super polynomial number of gates.
+
+
+So for four, I don't know, many decades, we were stuck in, like we went from N say to N log N. Nobody could, like one of my dreams, well, one time I'll prove N squared, and that would be like my life achievement. And all these smart people that I felt, you know, I looked up to, they'll be, oh, he did it, he did N squared.
+
+
+And suddenly we get like super, we get N to the poly log N immediately. And this was like a day after the Riemann hypothesis proof, I think.
+
+
+[Kobi Gurkan] (14:42 - 15:27)
+Yeah. So one interesting thing that they say about the Riemann hypothesis actually, is that, I don't know what's your experience with the VP not equal VNP result, but what I've seen online about the Riemann hypothesis proof is that, if it, that what Levent said, that if it would have been written as a paper, it would be 250,000 pages. And now there is a cool effort that is doing proof golfing on it, to reduce the proof size, let's say the lean proof size, which I'm finding is a pretty interesting effort.
+
+
+I wonder if that kind of thing would lead to, at any point in the future, to this kind of redevelop papers that you might be hoping for. Uh, yeah, could be.
+
+
+[Nico Mohnblatt] (15:28 - 15:37)
+I don't know, actually, you might get to like the smallest condensed proof, like the shortest path, the shortest argument, it might still be in a language that's hard to decipher, you know?
+
+
+[Kobi Gurkan] (15:37 - 15:43)
+Hmm, that's a good question. Like probably length is not the best measure. Yeah, I wonder how we would define it.
+
+
+[Nico Mohnblatt] (15:43 - 16:10)
+If anything, you might get to a point where you're optimising your proof so much that it's harder to understand. We've seen this with, you know, ZK-Golf, for example. You write the circuit in a very human, normal way, an auditor can go and read the constraints, it makes sense.
+
+
+But if you look now at the circuits on ZK-Golf, and just the constraints, like it makes no sense. No, not that they make no sense, because clearly the AI can prove that they're equivalent to the spec, but to a human auditor, it's like, it's hard work, man.
+
+
+[Anna Rose] (16:10 - 16:16)
+It's okay, but still readable. Like, it's not like moving out of the realm of human understanding, right?
+
+
+[Nico Mohnblatt] (16:17 - 16:20)
+I don't know, I wouldn't venture into answering that question.
+
+
+[Anna Rose] (16:22 - 16:39)
+I mean, okay, so you just mentioned that, like, huge size. The, what is it, VP or P, what did you just call it? VP is not equal to?
+
+
+VNP. VNP. Did that one also have a huge size when it was first released?
+
+
+And is being, like, optimised, or was that cleaner?
+
+
+[Ariel Gabizon] (16:39 - 16:49)
+I, from interviews I've seen with people, I mean, there, it seems there is, or there are already people who understand the proof. Okay. So I guess not.
+
+
+[Anna Rose] (16:49 - 17:20)
+And it wasn't as crazy. But okay, just a quick check. Like, what was, can someone decipher for me, going back to the Riemann hypothesis one, what happened there?
+
+
+Because didn't he, didn't the author come out and say something like, oh, I thought 250,000 lines was funny or something. And it was like, he had left in a lot of junk that, like lean proofs that went to nowhere. They were already able, I think, to get it down to like 75,000 last I heard.
+
+
+And then, yeah, just by cleaning out a lot of the trash. Do any of you know what happened there?
+
+
+[Kobi Gurkan] (17:21 - 17:41)
+Well, what I've seen is that, yeah, the original proof that came out was pretty big. Like this, the lean, the lean proof is huge. It's also, it takes a bunch of time to verify it, just to run it, to build it, to build the lean project, to do this process called replay.
+
+
+That takes a bunch of time. Like you need really strong machines.
+
+
+[Anna Rose] (17:42 - 17:42)
+And tokens, I guess.
+
+
+[Kobi Gurkan] (17:43 - 18:12)
+Actually, no, because the tokens are already done. They generated the proof already. So it's just about renting a strong machine, running it.
+
+
+But if I'm seeing correctly, both the proof golfing efforts have gone to be pretty good. But also, I think Anthropic followed up with this 75k proof that you mentioned, which I think is already realistic to run on consumer machines. So it seems like we're already making huge progress there.
+
+
+[Anna Rose] (18:13 - 18:23)
+But what was that? Like, did you follow the story of how he released it? And like, was it because it almost seemed like he was like, oops, I thought it was funny, but everyone's mad at me now.
+
+
+[Nico Mohnblatt] (18:23 - 18:52)
+Is this actually what happened? Look, I mean, the way I see it is this is a huge effort. And it's a big search space.
+
+
+You know, you have this theorem and the solution is, you know, some lines of Lean. You have to find those lines of Lean. And so you're a mathematician.
+
+
+You're guiding Claude. Claude is guiding you. You go back and forth.
+
+
+At the end, you've built something that's probably like a jumble. It's a mess. It gets there.
+
+
+It compiles and it runs. But it's a mess. But you got your results.
+
+
+So you're excited and you share it.
+
+
+[Anna Rose] (18:52 - 18:56)
+And the way he shared it too was just like in a note. It wasn't like actually like, hey, guys.
+
+
+[Nico Mohnblatt] (18:56 - 19:12)
+Well, how else would you share it? You don't understand it fully yet. You just have like, hey, I have this thing.
+
+
+It works. It gets to where it wants us to go. And here's my reflection on how we got there and what it means.
+
+
+But yes, it turns out the tone of saying, haha, 200,000 is a lot got on people's nerves.
+
+
+[Ariel Gabizon] (19:13 - 19:51)
+So one little anecdote that, you know, indicates there's, you know, there's understandable, useful things here is so, yeah, like I talked to on a previous show, there's sort of the quote unquote easy version of the Riemann hypothesis. The Riemann hypothesis for algebraic curves over algebraic varieties over finite fields. I mean, easy in quotation marks because mathematicians spend pretty much the whole 20th century proving it in a, you know, a joint project.
+
+
+And people are saying, I've understood that using ideas from this new proof of the sort of the real Riemann hypothesis, you can get a proof that is just seven pages long for this.
+
+
+[Anna Rose] (19:51 - 19:56)
+For those ones. Oh, wow. What was it before?
+
+
+Was it more complicated before? And now it's like.
+
+
+[Ariel Gabizon] (19:56 - 20:13)
+It was, it was considered very, like very advanced, very complicated before. Yeah, it's a proof of this guy, Pierre Deligne. He did like the hardest step.
+
+
+And yeah, so they're saying now there's a version of his proof, which was considered very complicated, which is just seven pages.
+
+
+[Anna Rose] (20:13 - 20:41)
+When you say seven pages, is it just like length or is it also just like the amount? Because like when you say that, I think, sure, but you could like a seven page document could be like hyper dense. But when you say seven, is it almost like it becomes much more accessible for like a mathematician, somebody like within the field to just be able to keep it in their head at the same time, like to have it laid out in such a simple way, like using maybe like more clear language?
+
+
+[Ariel Gabizon] (20:41 - 20:51)
+I haven't checked it. I tried to read myself, but I've understood, yeah, that this new proof of the R-H for like finite fields is considered much easier to understand.
+
+
+[Anna Rose] (20:51 - 21:52)
+I think this, by the way, like, you know, non-mathematician here and not like in the field over the last few months. I mean, the math space has been incredibly exciting. There's a lot of breakthroughs.
+
+
+I feel like I've been speed running, like just learning about these millennial prizes. I'm like, OK, now I got to know Navier-Stokes, I got to know. And I mean, I am obviously learning them on the highest level.
+
+
+But I think what it has also opened up for me is just better understanding what the mathematician has been doing, like and some of the limitations of what a mathematician has been facing. And like a lot of it seems to be like being able to hold a lot of like different types of information in your mind at the same time and being able to like then move forward and like come up with steps and do things with those different pieces of math. And I guess the greatest mathematicians are those that have been able to hold the most in their minds.
+
+
+And now we're seeing this like super version of that where it can hold all of them.
+
+
+[Ariel Gabizon] (21:52 - 22:39)
+I think it's also interesting, like you hear a lot what a mathematician saying recently is like, we thought that with the tools we have, like you couldn't prove this, you couldn't prove a Riemann hypothesis. But yeah, it seems like that a lot of things you just needed to sort of grind with the things you already knew. But but yeah, but like basically all of us, the right, the amount of things we can hold in our heads compared to a computer is is negligible, like even the people who are best at it.
+
+
+Right. I mean, it's like people probably before the invention of the calculator, there were people who could do, you know, longer calculations by hand. And but when calculators came right, the difference between this person and that person was was sort of negligible at that point.
+
+
+[Kobi Gurkan] (22:39 - 23:37)
+Yeah, I think I've seen exactly like people describing that in some sense, what they think AI could do, and they said this dismissively, is that it could access the convex hull of the existing knowledge that humans have produced. And, you know, I don't know if it's true or not, but even if it's true, the convex hull might be already pretty big and it might contain the Riemann hypothesis. But we just needed these bigger context windows and this bigger brain or like maybe one analogy is that, you know, in in D&D games, you have the wizard class and what it has is this, their strength is is measured by intelligence and intelligence is how many spells they can remember.
+
+
+Oh, yeah. So it feels like kind of similar measure to what you can do here. But yeah, so maybe the convex hull is already pretty interesting.
+
+
+[Anna Rose] (23:38 - 24:13)
+Yeah, this is a question actually to all of you. Are you all in math enough to like sort of see what other prizes or other milestones are like on the horizon? Obviously, you can't predict exactly what people are going to solve.
+
+
+But like, have you heard rumblings? Are there things that have similar structures that you think might be next? Because like for me, it's like every time there's an announcement, I'm literally learning about the thing for the first time.
+
+
+Like I didn't know. I mean, yes, you had mentioned the Riemann hypothesis, Ariel. I didn't actually know it was a millennial prize.
+
+
+Like, you know what I mean? Like it's for me, it's like, oh, look, announcement. And then I'm like, OK, what is this thing?
+
+
+And then I kind of dive in.
+
+
+[Nico Mohnblatt] (24:13 - 24:19)
+But have you heard rumblings are such a loaded question, Anna? There's a lot of rumblings in the grapevine.
+
+
+[Anna Rose] (24:20 - 24:23)
+True. Especially right now. Yeah.
+
+
+[Nico Mohnblatt] (24:23 - 24:36)
+Yeah. Well, look, obviously, math results, you start questioning what are the high impact math results you could get. And immediately it takes you to cryptography.
+
+
+So anything that has to do with hard problems.
+
+
+[Anna Rose] (24:37 - 24:40)
+The things that we've been depending on being hard, actually.
+
+
+[Nico Mohnblatt] (24:40 - 24:49)
+Yeah. Yeah, yeah. Hopefully hard problems.
+
+
+Yeah. Yeah, those are definitely on everyone's radars. And I'm sure all the labs are working on them.
+
+
+[Anna Rose] (24:49 - 24:52)
+Ariel, what about you? Do you see anything ahead of us?
+
+
+[Ariel Gabizon] (24:52 - 25:09)
+I don't. I think, you know, the things that we thought we'd spend the next centuries on have been solved. So I think people are, I don't know, maybe I'm projecting for myself, but people are less in a mode of thinking of new questions and more in a mode of just like understanding the solutions.
+
+
+[Kobi Gurkan] (25:10 - 25:25)
+I think it might also lead to a higher level philosophical questions to the field, which is that these questions have been good intellectual curiosity and good problems that people wanted to solve for a while.
+
+
+[Anna Rose] (25:25 - 25:28)
+Also professionally. It paid people to solve them.
+
+
+[Kobi Gurkan] (25:28 - 25:44)
+Definitely. And some of them are millennial problems, like you say, as well. And other people in other fields sometimes would dismiss them, would say this doesn't have a practical impact.
+
+
+Like, does it cure cancer, for example? You know, maybe it might, but it didn't immediately lead to it.
+
+
+[Anna Rose] (25:44 - 25:45)
+P equals NP cures cancer.
+
+
+[Kobi Gurkan] (25:46 - 26:03)
+Maybe, maybe. So yeah, this is like a philosophical question of are we going to come up with these intellectual curiosity focused questions anymore or are our high level goals going to be, OK, cure cancer, make no mistake?
+
+
+[Ariel Gabizon] (26:04 - 26:15)
+I was like a few days ago, I was like, I had this annoying pain in my shoulder and I was like, what's going on? You solved our age. What about my shoulder pain?
+
+
+Can't you do something useful?
+
+
+[Nico Mohnblatt] (26:17 - 26:20)
+So you're saying we should drop math, become chiropractors?
+
+
+[Ariel Gabizon] (26:22 - 26:27)
+Claude, Claude, yeah, and Astra should become chiropractors and really do something.
+
+
+[Anna Rose] (26:28 - 26:30)
+Well, the robotic arms are coming, so.
+
+
+[Nico Mohnblatt] (26:31 - 26:56)
+Yeah. Yeah. To your question of like math and open questions, I have to confess, I was listening to another podcast, not this one, with great mathematicians, and they were talking, using the analogy of we now have a telescope in mathematics, right?
+
+
+AI is our telescope and we can now see objects that we would have never seen with our own eyes. And now we can go and inspect them and try to understand them. And that's going to be maybe our work, whereas previously our work was to see something far in the distance.
+
+
+[Ariel Gabizon] (26:57 - 28:00)
+The question very much on my mind from a very much of self-interest is, will someone pay you and will someone pay you well for that? To look through the telescope, to understand what you're seeing, maybe. To understand, yeah.
+
+
+Will human understanding be considered valuable? I mean, in terms of giving you satisfaction and meaning, I think, yeah, it's valuable. There shouldn't be a reason it'll stop.
+
+
+That'll stop being valuable. But in terms of the market value of like, yeah, we will pay you to, and it's sort of relating to the question, what world will we be? One world where it's not going to be the case is sort of chess computer world where, you know, you can, you know, even if you don't understand the rationale or you're not going to pay someone a good salary to explain to me the rationale of this like chess computer move, you know, you can just do the move.
+
+
+And you have a hundred percent confidence that you're, it'll. So, yeah. So will human, will the understanding of the rationale be considered important and, or yeah.
+
+
+[Nico Mohnblatt] (28:00 - 28:30)
+I really liked the analogy. I've been using it more and more to chess because for example, like you said, the self-fulfilling or the personally fulfilling thing of solving a math problem. In chess, it's the thing of playing a game.
+
+
+And if you want to go and learn how to play a game, you can't just look at games with an AI and try to copy the moves it does. You kind of need a human coach to explain why you do these things. And so the same in mathematics, if you want to be good at solving problems, you still need someone to explain to you the intuition behind things.
+
+
+[Anna Rose] (28:30 - 28:58)
+Although I, I once upon a time was addictively, this is going to age me. So it's going to date me so much. But I played poker on a BlackBerry really like obsessively once upon a time.
+
+
+And then I played poker for real and I was actually like pretty good. I had kind of like gotten some of the probabilities into my mind. There I was just playing with a computer, but yeah.
+
+
+I mean, who's to say that like reading or working with the AI wouldn't keep you trained? Why do you need the human?
+
+
+[Kobi Gurkan] (28:59 - 29:02)
+It's not obvious to me that you do. Oh. I have to say.
+
+
+[Nico Mohnblatt] (29:03 - 29:16)
+Yeah. Well, then I encourage you to learn. Yeah.
+
+
+A board game like chess or go purely from playing games and getting AI reviews and just seeing what's a good and what's in a bad move. And yeah, you'll, I think you'll find it very hard to learn.
+
+
+[Kobi Gurkan] (29:17 - 29:19)
+Yeah. The current state though, it might change.
+
+
+[Nico Mohnblatt] (29:19 - 29:58)
+Yeah. True. And actually, wait, there was another point that Ariel brought up that I thought was super interesting is, is there market value to explaining proofs?
+
+
+In the case of the Riemann hypothesis, you have this huge proof that came out. So we know it's true, but the proof takes forever to run and it's not, let's say practical or not yet practical. So if you want to have something more efficient, really fast proofs, you do need someone to go and narrow that down.
+
+
+And I think today we still need humans for that, as we're seeing with these golfing efforts, at least to point the AI in the right direction. I don't know if that's market value for the future for human understanding, but at least maybe we have six months to go and golf proofs.
+
+
+[Anna Rose] (29:58 - 31:15)
+I was thinking the same thing as you were saying, like, as you were saying that, Ariel, that like for the short term, we still need the experts to communicate to the rest of the world if this stuff is real. Like when that result came out, like I kind of was like, well, let's see. I know, yes, the lean proof worked and everything, but I felt like it's only once you had the experts, like the larger community kind of weigh in and confirm that it really became real.
+
+
+And I think for at least for the short term, I could see that continuing. I mean, even if you look at the the big excitement about the cryptanalysis stuff that's supposed to land at some point. P.S., we're recording this on November 30th. So like we've been hearing rumblings about, you know, a big breakthrough coming from Anthropic on that front. They needed a group of experts, a lot of whom we know in that group, the CIRG group. They sort of needed them to just confirm it, I think, to the employees who had generated it.
+
+
+Right. Like or maybe just get like community buy-in or I mean, I don't know exactly what the reason was to include that group. But yeah, I think there is at least for the short term, there's a role in like the old guard, the real mathematicians to like say whether it's real or not.
+
+
+[Kobi Gurkan] (31:15 - 31:43)
+Yeah. Even more than that, there's a role for people like Ariel that did the exact same thing for Better.Codes, where Better.Codes, you know, it was a toy problem and it had some interesting techniques. But to generalise it and to make it into something that is applicable in different scenarios or maybe asymptotic results, the community has been looking at it and taking inspiration from the techniques, but then making it into something that is more widely applicable.
+
+
+[Anna Rose] (31:43 - 31:55)
+Can we again describe Better.Codes, what it is focused on, what it's golfing and then what your finding was, kind of what you had formalised, Ariel? I think it would be nice to share that.
+
+
+[Ariel Gabizon] (31:55 - 32:34)
+So let's start with what's called the proximity prize. So Better.Codes, TLDR, is an auto research project to solve the proximity prize. So the proximity prize is about two questions.
+
+
+The simpler one is what's called the list decoding question for Reed-Solomon. The more complicated question is what's called the one about MCA error, mutual correlated agreement. So let's stick with this.
+
+
+Both of them have to do a lot with the soundness of hash-based snarks and how much you can shorten proof length while maintaining soundness.
+
+
+[Anna Rose] (32:34 - 32:39)
+Is it trying to break Reed-Solomon or prove that you can't break Reed-Solomon?
+
+
+[Ariel Gabizon] (32:39 - 34:01)
+Well, so let's talk, let's explain the MCA is a little hard to wrap your head around. Let's explain the simpler question, the list decoding question. So basically the way to think about the list decoding, it's not like an assumption you want to break exactly.
+
+
+It's like, so you're in your sort of space of possible words, of possible vectors. And then you're, so you're at some point in your space. And then you, you know, you go to all the words, all the vectors that are different in one place than, than your starting point.
+
+
+You keep walking, you go to, to, to like, you expand like a circle around the place you started. You go to all the vectors that are different in two places from where you started. And as you keep widening this circle, so some of these vectors, they're Reed-Solomon code words, that is evaluations of low degree poly, univariate polynomials.
+
+
+Some, some of these vectors are not. So as you widen this circle, more and more Reed-Solomon code words are in the circle. There's a point, what's called capacity, where the number of, of Reed-Solomon code words in the circle is huge.
+
+
+Huge in the sense of too big for, to still have snark soundness. There, there's a point much before that, what's called the Johnson radius.
+
+
+[Anna Rose] (34:01 - 34:03)
+Yeah. Johnson bound?
+
+
+[Ariel Gabizon] (34:03 - 34:08)
+Yeah. Where, where we know that the number of words of Reed-Solomon words is still manageable.
+
+
+[Anna Rose] (34:09 - 34:09)
+Okay.
+
+
+[Ariel Gabizon] (34:10 - 34:55)
+This is the gap that they're trying to understand. There's this place where we know the number of words is like, is manageable. And by the way, why do we, why is it bad for soundness when the number of words is too large?
+
+
+The basic intuition is that the malicious prover, when, when he has a lot of words in the circle, he can sort of, according to the verifier challenges, he can choose which word he's going to try to use to, to make a bad proof go verify. And sort of the larger radius you can use in sort of your verifier settings, the smaller the proof length becomes. So, so the, the, the question where, where between the capacity and the, and the Johnson radius that the number of words become like, like too large.
+
+
+[Anna Rose] (34:56 - 35:00)
+Is it trying to see how far out the radius could be? Yes.
+
+
+[Ariel Gabizon] (35:00 - 35:12)
+How, how big can the radius be? And still be sound? And still be sound in the sense that the number of, of words in this, in the circle, in the ball are, are not too, are not too large.
+
+
+Cool.
+
+
+[Anna Rose] (35:12 - 35:15)
+Thanks for explaining this. That's helpful.
+
+
+[Nico Mohnblatt] (35:16 - 35:32)
+Yeah. Maybe one thing to mention is we want the radius to be big because the bigger it is, the smaller our proofs are. But as Ariel explained, if you go too big, then you're not sound anymore.
+
+
+So you want to find that sweet spot where you're as big as you can, but still sound. Is this just Reed Solomon? I don't know.
+
+
+This is true for all codes.
+
+
+[Anna Rose] (35:33 - 35:33)
+So what?
+
+
+[Nico Mohnblatt] (35:33 - 35:37)
+Sorry, this, this trade-off between proof size and soundness is true for all codes.
+
+
+[Anna Rose] (35:37 - 35:38)
+Okay.
+
+
+[Nico Mohnblatt] (35:38 - 35:51)
+What's specific to Reed Solomon is how many code words are in this list. Like you're going to a certain radius, the code has specific properties, which is going to allow us to count the number of things within the radius.
+
+
+[Anna Rose] (35:51 - 36:02)
+What is the Reed Solomon in? Like, what is it in that you care about this particular construction? I don't know if that's what you call Reed Solomon.
+
+
+Is it a technique? What is it, I guess, exactly?
+
+
+[Ariel Gabizon] (36:02 - 36:09)
+Uh, so, right. So hash-based snarks, one of the components they need is what's called an error-correcting code.
+
+
+[Anna Rose] (36:09 - 36:10)
+Ah, yeah. Okay.
+
+
+[Ariel Gabizon] (36:10 - 36:19)
+And they usually, or, well, maybe I'll offend someone by saying usually, because people are trying to use other codes, but sort of the, what's the word?
+
+
+[Kobi Gurkan] (36:20 - 36:21)
+Commonly?
+
+
+[Ariel Gabizon] (36:22 - 36:23)
+Commonly. Thank you.
+
+
+[Kobi Gurkan] (36:23 - 36:23)
+Frequently.
+
+
+[Ariel Gabizon] (36:24 - 36:49)
+Frequently. The, the, you know, people, you know, polynomials are the thing that's most convenient to use and sort of Reed Solomon is polynomials. When you recast polynomials as an error-correcting code, Reed Solomon code is the code that you naturally build from polynomials, basically.
+
+
+But this is living in the hash function world? In the, yeah, I'm saying the hash-based snark world.
+
+
+[Anna Rose] (36:50 - 36:55)
+Oh, in the hash-based snark. Okay. But is it sort of like Reed Solomon within a hash, within a snark?
+
+
+[Nico Mohnblatt] (36:56 - 37:13)
+I mean, I'm not sure if this answers your question, but let me try. What we usually do is we take the thing we care about. We apply the Reed Solomon code to it.
+
+
+It becomes longer. And then we commit to it with a Merkle tree. And then we go and do these queries to it.
+
+
+That's kind of the building blocks of our hash-based snarks.
+
+
+[Anna Rose] (37:13 - 37:23)
+But would this competition, like, is it all Reed Solomon or is it Reed Solomon only in this context? Like, does it help in other, if it's used in other places?
+
+
+[Kobi Gurkan] (37:23 - 38:29)
+So I think, uh, specifically this thing that people were looking at, Better.Codes and Ariel and other people have been around Reed Solomon. This has been something that was very interesting to people because it's frequently used and people like it and we know how to build good things with it. And some things only apply when you go through this process that Nico described, which is, you take your message, you encode it with Reed Solomon, and then you commit to it with a Merkle tree.
+
+
+Some bounds that we know apply only to Reed Solomon because people have been making good results on that theoretical results. And specifically some of the research that came out, including the one that Better.Codes was focused on was just for Reed Solomon. But there's no problem or there's actually, it's a good thing to do similar stuff for other codes for other reasons.
+
+
+You know, maybe different trade-offs, different proof sizes or performance characteristics could be different things.
+
+
+[Anna Rose] (38:29 - 38:42)
+But I don't know if you fully answered the question I had, which is like, is Reed Solomon used in other places other than in snarks? And if so, could this work also benefit those places? Or is it used in other places?
+
+
+[Nico Mohnblatt] (38:42 - 39:03)
+Or is it made for snarks? So no, it was made for communication systems. Like that was the initial thing of, I want to send a message over a noisy channel.
+
+
+If a few bits get corrupted, the person receiving the message should still understand what it was. So that applies. And even just as a mathematical thing, the question of how big can we make the radius until the list is too big?
+
+
+[Ariel Gabizon] (39:04 - 39:24)
+How big can we make the noise in your terminology? Yeah. Okay.
+
+
+So because of the recent results, we, yeah, from the communication perspective, we know that we can increase the noise more than before. And still, the number of possible intended original messages is smaller. That's cool.
+
+
+Is reasonable.
+
+
+[Anna Rose] (39:25 - 39:33)
+Going back to your point, though, Kobi, what are other kinds of codes that are being experimented with? Like, I'm just curious if there's like names I might be familiar with.
+
+
+[Kobi Gurkan] (39:33 - 39:46)
+Well, there is one that we recently worked on in Bolt. There is this sketch codes that use expander code and others. We, I think we've mentioned them when we discussed with Ron recently.
+
+
+[Anna Rose] (39:46 - 39:47)
+Okay.
+
+
+[Kobi Gurkan] (39:47 - 40:12)
+There are RAA codes that people have been doing with Blaze. There are many different kinds of codes that target different performance characteristics. So maybe they're linear time.
+
+
+So Reed-Solomon requires FFT. So you have to be quasi-linear and other codes just require linear time. So things like that.
+
+
+So many different trade-offs that you can apply with different codes.
+
+
+[Nico Mohnblatt] (40:13 - 40:21)
+Maybe Ariel, can you tell us a bit about what you did with Better Codes? Because we've explained Better Codes and we never got to your involvement with the initiative.
+
+
+[Ariel Gabizon] (40:22 - 40:46)
+So basically what happened with Better.Codes, there were these new ideas, mainly the sort of the Naskręcki hidden derivative idea. And then researchers, I don't remember all the names of the authors, but they basically show, use that to show that sort of from a theory perspective, asymptotically, you can go almost up to capacity and still the number of words in the ball is not too large.
+
+
+[Anna Rose] (40:47 - 40:47)
+Whoa.
+
+
+[Ariel Gabizon] (40:47 - 41:31)
+And sort of what I wanted to do is the simplest possible human written and readable exposition of the ideas. So what I sort of said, as opposed to the sort of the breakthrough papers that came out, let's just say, let's just try to go a little, in my paper, a little beyond Johnson and show that still the number of words doesn't blow up. It's only O of N where N is the block length of the code.
+
+
+So that's the paper I wrote. And I think one reason it's simpler is like, so like I said, it's called the hidden derivatives method. And the question is how many derivatives you need.
+
+
+And sort of when you just want to go a bit beyond the Johnson radius, you only need one derivative, which is one thing that makes the paper, I think, a bit simpler.
+
+
+[Anna Rose] (41:32 - 41:32)
+Cool.
+
+
+[Ariel Gabizon] (41:33 - 41:37)
+Did you enjoy the process? I, yeah, I very much, I very much enjoyed it.
+
+
+[Anna Rose] (41:38 - 41:49)
+I think I had asked you when this came out, if you had actually participated in the auto research itself. Like, did you get machines running, trying to solve anything? I think you said you didn't.
+
+
+[Ariel Gabizon] (41:49 - 41:58)
+I did not. I mean, maybe, I wonder how hard, because I, there's things I suggested to people in the Telegram group.
+
+
+[Anna Rose] (41:58 - 42:01)
+I was like, I think if you grind on this, they got their agent to do it.
+
+
+[Ariel Gabizon] (42:02 - 42:22)
+So far, no. I mean, there's been this, also this one interesting paper of Guruswami Goyal and I think another author that I was like, I wrote in the group, hey, I think if you use this, you're going to get an improvement. And I don't know, maybe I'm wrong, but I just assumed you need like a strong machine or something, but maybe I'm wrong.
+
+
+Maybe I should try to do it.
+
+
+[Anna Rose] (42:22 - 42:24)
+You can just set it up in the cloud if you want, right?
+
+
+[Ariel Gabizon] (42:24 - 42:25)
+Yeah, maybe.
+
+
+[Anna Rose] (42:25 - 42:27)
+Kobi, you're the engineer.
+
+
+[Kobi Gurkan] (42:27 - 42:45)
+I'm not sure that you do. Yeah, I think like what you need is the right inputs and the right techniques. You know, maybe the iteration speed will be better with a bigger machine, but if you already have the right ideas, maybe you could one-shot it.
+
+
+I don't know.
+
+
+[Anna Rose] (42:45 - 43:05)
+But isn't it also for the participants, aren't they also like just kind of burning through cash? Don't they have to just pay for tokens? And like, you know, like they're using these models that they're not necessarily running on their own, you know, bare metal.
+
+
+So I'm assuming they're using like more proprietary stuff. Yeah. Do you know what kind of cost it actually would be to like...
+
+
+[Nico Mohnblatt] (43:05 - 43:06)
+For the players?
+
+
+[Anna Rose] (43:06 - 43:09)
+For the players? I should have asked Bartosz this question, actually.
+
+
+[Kobi Gurkan] (43:10 - 43:21)
+I think like people do different things. And I know some people, like I mentioned, just do it smartly. And they, you know, put all the interesting ideas, like ideas from people like Ariel.
+
+
+[Anna Rose] (43:21 - 43:22)
+Yeah.
+
+
+[Kobi Gurkan] (43:22 - 43:37)
+And try to make it faster. And then the cost is not that high. But some people would just have their fleets and stuff.
+
+
+I think Bartosz probably has an interesting setup. I don't know exactly, but that would be my guess.
+
+
+[Anna Rose] (43:37 - 44:25)
+Yeah, we didn't get to that. He didn't give us details. But maybe if I ever have him back on, we'll try to uncover exactly how we did it.
+
+
+Yeah, that's cool. Something that we definitely wanted to talk about on this episode is just the question of like quantum computers and elliptic curve cryptography. Ariel, I feel like you've been one of the most vocal sceptics or critics of some of the kind of acceptance or like assumptions made around quantum computers.
+
+
+For those who aren't familiar, you know, quantum computers are supposed to break elliptic curve cryptography. I think you've made the point that that is not actually proven and that quantum computers may still be quite a ways off. So, yeah, tell me, did I paraphrase that correctly or would you say that differently?
+
+
+[Ariel Gabizon] (44:26 - 45:03)
+I might regret it later, but the way I would phrase it right now is I think that quantum computers are a scam. Full scam. I think like one characteristic of a scam like is when someone asks simple questions, they get gaslighted, right?
+
+
+So when you say like, wait, you haven't factored 21 yet. So how are you going to do RSA-2048 or break elliptic curve cryptography, like 256 bit elliptic curve? And then you get like, you know, replies like, we're not here to factor 21.
+
+
+You're so shallow.
+
+
+[Anna Rose] (45:05 - 45:24)
+But wait, isn't it that the classic computer algorithms are just getting closer and closer and so that all you'll have to do is like minor things on the quantum level and then still have like these crazy algorithms built on top of it, which will be like able to extrapolate tonnes of compute. Did I understand that right? I don't know.
+
+
+[Ariel Gabizon] (45:24 - 46:16)
+Maybe you did, but I didn't understand what you said. Like I, as far as I can see where there's, I mean, maybe I'm not an expert, but there hasn't been any progress. Like for me, the way I see it, someone who like Shor in 1994, you know, published his algorithm.
+
+
+For me, someone who from 1994 is like, I'm not going to go on the internet if it uses elliptic curve cryptography is more consistent than someone who suddenly with the Google Willow announcement, when all this, the narrative started, you know, came is OK, now we have to stop. Like I don't, I don't understand what changed with the suddenly and I think it was 2024 with the, when you, when you really look at the more, at least I've tried to look at the details. It's pretty consistent with, with what, you know, quantum sceptics say.
+
+
+[Anna Rose] (46:16 - 46:49)
+I think one of the challenges with quantum computers is also that because it's been something that's like been sort of foreseen for a long time and theorised around that there's a lot of, there's like a almost like a lockdown on information about it. Like there is, it is much more black boxed, you know, in like almost like military intelligence type way. You feel, that's the feeling I get from it.
+
+
+It's like, you know, someone will hint at a breakthrough, but then it's like, oh, they can't talk to you anymore about it. And I'm, I don't know if it's real or if it's just like because there's been so much time to plan for it.
+
+
+[Ariel Gabizon] (46:49 - 47:03)
+I can, all right. Yeah, maybe. I mean, that's all, that can always be the case that, that they have a working quantum computer breaking elliptic curves.
+
+
+And I, I, I'm judging, I'm judging from what, you know, I've seen from what is the information that is available to me.
+
+
+[Anna Rose] (47:03 - 47:54)
+Do you think though, like, I mean, this, this has come up a lot, which is that quantum computers, like I just said, had like a lot of, there's a lot of time to plan. I mean, all of the post-quantum work that's been like, what is it, 20, 30 years in the making and like lots of time to imagine what could, what could be a good switch over? What if in the case that there is quantum computers, what should we switch to?
+
+
+You know, and then we contrast that with the AI work. It's so much scarier and faster and harder to predict because all of, it's almost like quantum was like a luxury. You had a lot of time to think about it.
+
+
+So Ariel, thank you for voicing the, the quantum sceptic perspective. I feel like it's not something we've had on the show really at all. But you're, it sounds like you're way less of an AI sceptic.
+
+
+Like, do you think that will break some things? I mean, we know it will.
+
+
+[Ariel Gabizon] (47:55 - 48:13)
+Yeah. I mean, we like, I mean, we've, I think it's pretty conclusive. We don't want to, what's it called, jump the gun.
+
+
+But I think, I think, right. It's kind of funny to say after what I've said about quantum, but, but I think right lattices are, are no longer post-quantum as of, as of the paper from today.
+
+
+[Anna Rose] (48:13 - 48:15)
+Which is supposed to drop at some point.
+
+
+[Ariel Gabizon] (48:15 - 48:17)
+The rumoured paper. Yeah.
+
+
+[Anna Rose] (48:17 - 48:29)
+Although I guess people will have to decipher that and go through it the same way they have with other papers in order for us to, to know for sure. But also like there have been like RSA steps made. Right.
+
+
+And I think that was purely on.
+
+
+[Nico Mohnblatt] (48:29 - 48:30)
+That was purely compute.
+
+
+[Anna Rose] (48:30 - 48:32)
+Oh, it was? Okay. Yeah.
+
+
+[Nico Mohnblatt] (48:32 - 48:34)
+It's not a new algorithm. It's more like.
+
+
+[Anna Rose] (48:34 - 48:35)
+That's not AI?
+
+
+[Nico Mohnblatt] (48:35 - 48:42)
+Well, it was a mix. I think what, I think one of them was Anthropic where they used Claude to sort of optimise.
+
+
+[Anna Rose] (48:42 - 48:44)
+They just have such huge data centres.
+
+
+[Nico Mohnblatt] (48:44 - 48:56)
+Yeah, exactly. So just to optimise how you dispatch the task within the data centre, like with all these GPUs. And on idle compute, they factored one of the like RSA challenges.
+
+
+Like we have all these like smaller canaries, right? Like.
+
+
+[Anna Rose] (48:57 - 48:59)
+Yeah. But that's classical computers.
+
+
+[Nico Mohnblatt] (48:59 - 49:07)
+Yeah. Yeah. It's just a classical computer with a well-known algorithm, nothing new other than how you parallelise and distribute the computation.
+
+
+[Anna Rose] (49:07 - 49:13)
+But then does that just mean that the, what is it, the bit sizes are going to just get bigger and bigger? They'll just have to double them every time?
+
+
+[Nico Mohnblatt] (49:14 - 49:58)
+That is sort of the, the core of cryptography is we want to be able to set up problems that are easy to set up and hard to break. But the notion of easy and hard is just, they're proportional to each other of like the more humanity has computes, then the more we have to set up harder problems, right? Also, regardless of whether we believe we can make quantum computers or not, there is a risk management aspect that has to be taken into account.
+
+
+And this is where things like hybrid schemes are interesting, where you have both, you know, you use elliptic curves and maybe something lattice-based or some other candidate. And especially right now where we have a lot of our hard problems might not be hard, maybe having more defence in depth, more hybridisation could help. Again, from a risk management perspective.
+
+
+[Anna Rose] (49:58 - 50:06)
+I've been hearing like the, what is it, the three? Like doing instead of just two, you're going to add a third type of cryptography?
+
+
+[Nico Mohnblatt] (50:06 - 50:09)
+I don't know. I don't know if it's excessive.
+
+
+[Anna Rose] (50:09 - 50:17)
+Doesn't everything just become very like clunky and slow and full of bugs in that case? Like doesn't each like joining create other issues?
+
+
+[Nico Mohnblatt] (50:17 - 50:24)
+Yeah, that's the other way. That's the other side of it, which is a risk. Defence in depth or defence in width, you know, that doesn't work.
+
+
+[Anna Rose] (50:25 - 51:04)
+But I've even heard, I mean, I think it was on the episode with Srinath where he talked about like hash-based ZKVMs versus these hash-based plus ZKVMs, how like the plus, they're actually adding structure. They're adding stuff to the hashes in order to get efficiency and that there was some downside to that. Ariel, what do you make of the conversation?
+
+
+Because like one thing that has been brought up is this concept of structure being a vulnerability. JP Aumasson also really highlighted this, that like, you know, hash functions are safe. BLAKE3 is safe, especially if BLAKE3 is safe, because it's structureless.
+
+
+Okay, tell me what you make of that.
+
+
+[Ariel Gabizon] (51:04 - 51:55)
+Look, it's all speculation. What's going to break, what's not going to break. I think the hash functions have no structure claim is, I mean, not totally accurate because you do need some structure because, right, what do you want from your hash function?
+
+
+You want to be able to compute it really, really fast. So it's not like some function where for each input, you choose a random output, right? It has structure in the sense that it's composed of really, really simple operations of, say, bit rotations and integer addition.
+
+
+So I think it has, I mean, we can quibble about words, but I think being a composed, a composition of really simple operations, like bit operations and integer addition, which I think that covers most hash functions.
+
+
+[Nico Mohnblatt] (51:56 - 52:27)
+Yeah. I mean, we talk about them in rounds as well. When something has rounds, that means it has some kind of repeated structure, right?
+
+
+But yeah, I find it to be a weird argument. I, one argument I could hear a bit more is some primitives give you more than others. For example, hash functions don't give you public key encryption, whereas lattices do.
+
+
+So from that perspective, you might think if one is more powerful than the other, then there's more attack surface for the powerful one. And that's something I might be willing to hear.
+
+
+[Anna Rose] (52:27 - 52:28)
+Can you explain that a little bit?
+
+
+[Nico Mohnblatt] (52:28 - 52:38)
+We have results that say from hash functions, you can build digital signatures. You can build snarks, but you cannot build public key encryption. Public key.
+
+
+[Anna Rose] (52:39 - 52:45)
+So you couldn't have like a public key and a private key, like that doesn't work in the hash concept.
+
+
+[Nico Mohnblatt] (52:45 - 52:45)
+Correct.
+
+
+[Anna Rose] (52:46 - 52:47)
+But with lattices, you can?
+
+
+[Nico Mohnblatt] (52:47 - 53:08)
+Yeah, that's what we have. ML-KEM is the standard for public key encryption, essentially. It's key encapsulation, but it's a similar idea.
+
+
+So yeah, the fact that one assumption gives you more things than the other sort of... Makes it vulnerable. Yeah, or at least it tells us that there's something different between those things.
+
+
+They're not on the same level exactly.
+
+
+[Anna Rose] (53:09 - 53:14)
+I want to talk about elliptic curve cryptography and what it has given us. So...
+
+
+[Nico Mohnblatt] (53:14 - 53:21)
+Oh, the way you said elliptic curve cryptography and what has given us reminded me of Ariel's amazing snark trilogy episode.
+
+
+[Anna Rose] (53:21 - 53:21)
+Oh, yeah.
+
+
+[Nico Mohnblatt] (53:22 - 53:30)
+I remember listening to that when I had recently joined the space. Yeah, it was such a great lay of the land. Oh, thanks.
+
+
+And it talks a lot about elliptic curves and what they gave us.
+
+
+[Ariel Gabizon] (53:31 - 53:57)
+Yeah. Well, one thing we're sort of forgetting, and actually, Nico, I like the way you insist on bringing it up, is proof size, right? People are talking about prover time, prover time.
+
+
+Unless they're repeatedly asked, they don't want to talk about proof size. And as a basic rule of thumb, elliptic curve, like pairing-based snarks are a thousand times smaller, basically.
+
+
+[Anna Rose] (53:58 - 54:01)
+And what does that give you? Does that mean the verification time is shorter?
+
+
+[Ariel Gabizon] (54:02 - 54:57)
+Maybe. I mean, I think the first... What I wonder about is, I mean, right, there's uses of snarks where you have, say, a proof for a block, a proof that this block is valid.
+
+
+But in settings where, you know, broadly, we can call them settings of client proofs, where you have, like, many, many proofs floating in a network, say, you know, Zcash, for example. Then, I don't know, I think proof size is gonna matter. And, you know, and people are brushing it off a bit.
+
+
+They're saying, like, oh, we're just going to... The proofs are large, but we're going to recurse... As the node is transmitting the proofs in the network, they're going to, like, recursively combine them.
+
+
+So they're the same size. Yeah, so they don't, say, two proofs that go back to the size of one. I mean, maybe, but I don't know.
+
+
+Like, that's, you know, you're adding a lot of work and speculating that it'll work out.
+
+
+[Anna Rose] (54:57 - 55:28)
+I feel like this is a... The proof size versus verification time was something we talked about early on on the show, by the way. Like, I feel like five, six years ago, we were talking about that a lot, when STARKs were, like, debated, right?
+
+
+Like, should we use them? And are they, you know, what's good, what's bad? But I actually haven't checked in on this.
+
+
+Like, so you're saying, is it still today that the elliptic curve, so the Groth16s, would be... The proof size would be a thousand times smaller?
+
+
+[Ariel Gabizon] (55:29 - 55:45)
+Well, look at your... Look at, right, the recent episodes, right? Flash proof is currently 20 megabytes.
+
+
+I think Magnetar, sure enough, said it's like 600 kilobytes, right? And Groth16 is 70 bytes. Oh, shit.
+
+
+[Anna Rose] (55:47 - 55:54)
+Okay, I did not know that was the comparison. I mean, I don't know it offhand, but... And it's been that forever, I guess, like, since the start.
+
+
+[Ariel Gabizon] (55:54 - 56:07)
+Another way that really history has been sort of rewritten is, right, if you look at the, maybe the most seminal paper on pairing-based snarks, the name is Succinct NIZKs Without PCPs.
+
+
+[Anna Rose] (56:07 - 56:07)
+Okay.
+
+
+[Ariel Gabizon] (56:08 - 56:14)
+PCPs is sort of the name of what we call the early version of hash-based snarks. Hash-based snarks or starks.
+
+
+[Anna Rose] (56:14 - 56:14)
+Yeah, yeah.
+
+
+[Ariel Gabizon] (56:15 - 56:52)
+So the history is that, yeah, we had already, I mean, sure, the techniques have improved a lot with new ideas, but we did have some version of codes and Merkle paths and Merkle trees. And then sort of the, we had, when we, elliptic curves came in, we were like, okay, hey, we can actually not, we don't need them. Proximity proofs, we don't need that.
+
+
+And sort of, I think someone coming in today or a few years ago is like, right, also the names pre-quantum, post-quantum is like, oh, we had these old elliptic curve proofs and now there's these new ideas with codes and Merkle paths.
+
+
+[Nico Mohnblatt] (56:53 - 57:08)
+But I mean, in a way we have the same thing with signatures, right? We had Winternitz signatures, Lamport signatures, these sort of classical hash-based signatures, which disappeared. We used elliptic curves instead.
+
+
+And now LeanEthereum is using exactly Winternitz signatures.
+
+
+[Ariel Gabizon] (57:08 - 57:34)
+Wow. I think also the name, I'm going to annoy people here, maybe also part of the interviewers, but right. The name for someone who's not very, very much deep into the details, right?
+
+
+The name, you hear the post-quantum. It reminds me of these sleek futuristic cars from the movie Minority Report that like can go vertical up and down, you know, not just like.
+
+
+[Anna Rose] (57:34 - 57:36)
+It's good branding is what you're saying?
+
+
+[Ariel Gabizon] (57:36 - 58:59)
+I'm saying it's like, it sounds like, I think to people is like, oh, we're at the same time, we're going to be quantum, secure against quantum and move to this more sleek, fancy thing. But the reality is more, and still you might sometimes, right? Sometimes you have to go back, if all your cars are blowing up, then yeah, you need to go back from cars to horses.
+
+
+But yeah, I mean, that's sort of like, if you look at the signatures, you compare a Schnorr signature, a BLS signature, which are pre-quantum to that. It's sort of like going from cars back to horses. So sometimes you need to do that again, if your cars are all blowing up while you're driving them.
+
+
+Yeah, and then maybe you're going to need a lot of smart people to figure out how with horses we can still like, you know, get to where we need to go in a reasonable amount of time. But still, I mean, that's the trade-off. So is the danger large enough to make that trade-off?
+
+
+And I think here also in the topic of risk management, there's cases where if your crypto breaks, you could print infinite money. By the way, this is why I really like use cases of ZKID and ZKML where, OK, say if soundness breaks, then a 15-year-old can log into an adult site, you know? So not as bad as printing an infinite amount of the currency.
+
+
+[Nico Mohnblatt] (58:59 - 59:05)
+I mean, especially if you need a quantum computer to go into, as a 15-year-old, to get access to an adult site, you know?
+
+
+[Anna Rose] (59:07 - 59:59)
+It's funny that you sort of talk, though, about this like going forward or backwards, because just recently we did this episode with Nicola Greco. And just, just recently, I put together a little animation animating the five worlds, the five kind of cryptography worlds. Cryptomania, Minicrypt, Heuristica, Algorithmica, and Pessiland or something.
+
+
+But those actually suggest that there is a chance or there is a hypothetical future where certain kinds of cryptography don't work anymore. And we do have to potentially go backwards and rely on going to meet your friend and exchanging a USB stick or whatever, like these sort of older forms of keeping secrets. What do you think of that?
+
+
+Do you think that's possible? Like, are you concerned that we might be taking steps back? Or do you think we'll invent new things?
+
+
+[Ariel Gabizon] (59:59 - 1:00:37)
+I think nobody knows, especially with what's going on now, nobody knows what's going to happen tomorrow. But again, it's worth saying if there's no efficient algorithm for breaking elliptic curves, then if it's not there, the AI is not going to find it either. And the AI actually may end up proving that the elliptic curves are secure.
+
+
+That can also happen. But I'm not, I'm not saying I know, I'm not saying elliptic curves are secure. I know what, what bugs me, what is just seemed to me very irrational is that the, the quantum narrative took, took hold with the Google Willow announcement, which...
+
+
+Wasn't enough for you.
+
+
+[Anna Rose] (1:00:37 - 1:00:54)
+It didn't convince you. Yes, yes. That's the, yeah.
+
+
+We don't know what comes next. But are there any types of cryptography, even like pie-in-the-sky ideas, that might be in range now with AI, not as a, as a sort of attack vector, but rather as like a helper?
+
+
+[Ariel Gabizon] (1:00:54 - 1:01:25)
+Hmm. So like one sort of holy grail of, of cryptography is, yeah, is building a system that only relies on, on the assumption that P is, is different from, from NP. Well, actually also proving P is different from NP seems, I think, reachable for the first time.
+
+
+So... Possibly, yeah. Like one, yeah.
+
+
+So one exciting possibility is having a crypto system that, that, that has a, an actual security proof, a security proof without assumptions.
+
+
+[Kobi Gurkan] (1:01:26 - 1:01:58)
+Yeah. I mean, there is like also a crazy world, which I don't know if is realistic, but there have been cryptographers online talking about, you know, I expect hashes to be broken by AI before other things would be broken. Hmm.
+
+
+So there is a potential weird world where some of the hashes we know are broken and the elliptic curves save us for the time being, you know?
+
+
+[Anna Rose] (1:01:58 - 1:02:06)
+I, I just had sort of asked the state-of-the-art for the hash versus elliptic curve, but what is the state-of-the-art for elliptic curves in general today?
+
+
+[Ariel Gabizon] (1:02:06 - 1:02:35)
+Yeah, that's a, that's a great question. There actually has been exciting progress on elliptic curve snarks that maybe people are not paying attention to anyways, and not paying attention to too much because it's not post-quantum. But yeah, one work I did with Dmitry Krachun, which I really like a lot, is about really pushing the boundaries of how efficient recursion of elliptic curve snarks can be.
+
+
+[Anna Rose] (1:02:35 - 1:02:43)
+Is this beyond like IVC stuff? This is not parallelisation. This is not folding.
+
+
+This is like more the recursion side of things?
+
+
+[Ariel Gabizon] (1:02:43 - 1:06:00)
+It can totally be combined with IVC or folding. So basically the whole, if you look at the elliptic curve snork world, all of these things, folding, IVC, recursion, they rely on, you have a bunch of group elements and, and you need to combine them with this, what's called zero evading property. You need to combine them, take a, some linear combination of them in a way that if one of them is non-zero, the combination will be non-zero with high probability.
+
+
+Now the standard way we do this is we choose like a, a random coefficient for, for each one, say a hundred bit coefficient for each one. And then we, we take, call these coefficients, like, I don't know, lambda one to lambda n. And we take this combination, the first one times the first coefficient, the second one times the second coefficient and so forth, right?
+
+
+And this gives you roughly lambda n additions to, to compute this combination. And, and this seems pretty good, but again, what sometimes bothers people is in a circuit, because of this field mismatch problem we have, it can be still a little expensive. And then you can either swallow that expense sort of, sort of brute force like, or do this cycle of elliptic curves thing, which, which can be a bit complex.
+
+
+And so we investigated, can, can you do better? Can you do better than taking this random combination that takes around lambda times n additions? And then we saw you can improve it.
+
+
+You can do something different, which takes only lambda plus n additions. And I think one thing that is nice in, in, in, in this work, and also previous mine, one of mine with Liam Eagen is that to do this, we sort of combine the elliptic curve techniques with the code-based techniques, which are usually used in the, in the hash-based SNARK world. So for example, the first step of, of how to do this thing is you need to, you need to take these group elements and sort of encode them in an error-correcting code.
+
+
+And we need this kind of fancy code, what's called an expander-based code. We need a code with this property that the encoding process, first of all, it's, it's what's called a linear time encodable, but more than that, it does no multiplications. It just does a linear, a linear number of, of additions.
+
+
+And then sort of the idea is after you've encoded your group elements, you've gone to 2n group elements from n, you do this sort of what I call double random and add, that each time you, you choose a random index from the code word, which now the, this code word contains group elements, and you double the, you add another random index and you double. And, and you can show that this process, if one of the original group elements was non-zero with a very high probability that the end of the end of this process will, will give you a non-zero group element. And the important thing is this is lambda plus n adds instead of lambda times n.
+
+
+But at a higher level, I think it's nice that sort of you can use code-based techniques to actually improve elliptic curve snarks.
+
+
+[Anna Rose] (1:06:02 - 1:06:13)
+Cool. Was it some of the work that you saw through the Better.Codes that like encouraged this? This was, this was before the, this was in a pre-AI.
+
+
+Pre-AI iteration.
+
+
+[Ariel Gabizon] (1:06:13 - 1:06:14)
+Pre-AI.
+
+
+[Anna Rose] (1:06:14 - 1:06:28)
+Well, slight, a tiny, a little AI. What's next for you? Like, are you going to, which direction do you want to continue to explore?
+
+
+Are you doing more elliptic curve work? Are you focused more on the auto research stuff? Yeah.
+
+
+What are you looking at?
+
+
+[Ariel Gabizon] (1:06:28 - 1:07:02)
+Yeah, I would say I'm split now between just understanding the new sort of computer science results. And yeah, I'm still a big fan of elliptic curve snarks and trying maybe to pivot a little from like, you know, cryptocurrency to like things like ZKML, like proofs of inference. Partly because I, I think maybe there the, the fear of quantum might be smaller and yeah, people will be more willing to, to use the elliptic curve, the pairing-based methods.
+
+
+Cool.
+
+
+[Anna Rose] (1:07:02 - 1:07:32)
+Ariel, thank you so much for coming on the show and sort of sharing with us what you're seeing from the math, cryptography side of things with AI, with the auto research, with elliptic curves, with some of the hash function stuff. I feel like some of the topics we touched on here, they're, I mean, definitely there's perspectives we haven't covered before, aka like the criticism or questioning of some of the quantum stuff, post-quantum stuff. But also like, yeah, just hearing about your evolution, all of this has been really fun.
+
+
+So yeah, thanks so much for coming on.
+
+
+[Ariel Gabizon] (1:07:33 - 1:07:35)
+Thanks for letting me come on.
+
+
+[Anna Rose] (1:07:38 - 1:07:38)
+Anytime.
+
+
+[Ariel Gabizon] (1:07:39 - 1:07:42)
+Thanks for the link to the recording.
+
+
+[Anna Rose] (1:07:45 - 1:07:45)
+Nice.
+
+
+[Nico Mohnblatt] (1:07:46 - 1:07:49)
+Thanks for coming, Ariel. It was great chatting as always.
+
+
+[Kobi Gurkan] (1:07:49 - 1:07:52)
+Thanks Zeke. Thanks Kobi. Thank you, Ariel.
+
+
+It was great. Very cool.
+
+
+[Anna Rose] (1:07:53 - 1:07:59)
+All right. I want to say thank you to the podcast team, Rachel, Henrik, and Tanya, and to our listeners. Thanks for listening.
